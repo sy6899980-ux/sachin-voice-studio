@@ -1,5 +1,5 @@
 const SITE = "https://sy6899980-ux.github.io";
-const VOICES = ["aparna_hi_customer","shubh_hi_customer","anand_hi_news","anand_hi_documentary","roopa_hi_narration","mani_hi_devotional"];
+const VOICES = ["simran_hi_conversation","aditya_hi_conversational","ritu_hi_customer","ishita_hi_devotional","kavya_hi_conversational","aarti_hi_customer","shubh_hi_ecomm","ratan_hi_customer_expressive"aparna_hi_customer","shubh_hi_customer","anand_hi_news","anand_hi_documentary","roopa_hi_narration","mani_hi_devotional"];
 
 export default {
   async fetch(request, env) {
