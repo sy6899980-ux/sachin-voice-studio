@@ -1,82 +1,72 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sachin Voice Studio</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-}
-.container {
-  max-width: 650px;
-  margin: 40px auto;
-  background: #1e293b;
-  padding: 25px;
-  border-radius: 18px;
-}
-h1 {
-  text-align: center;
-  color: #60a5fa;
-}
-p {
-  text-align: center;
-  color: #cbd5e1;
-}
-textarea, select {
-  width: 100%;
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 10px;
-  border: 1px solid #475569;
-  background: #0f172a;
-  color: white;
-  font-size: 16px;
-}
-button {
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 10px;
-  background: #2563eb;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-}
-.note {
-  text-align: center;
-  font-size: 13px;
-  margin-top: 20px;
-}
+:root{--bg:#eef3f1;--card:#fff;--ink:#12312c;--accent:#0b6e5f;--line:#b9ccc6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1f1c;--card:#172d29;--ink:#e6f2ee;--accent:#2b9c88;--line:#335049;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.6}
+main{max-width:520px;margin:auto;padding:20px 16px}
+h1{font-size:1.7rem;margin:0}
+label{display:block;margin:18px 0 6px;font-weight:600}
+textarea,select{width:100%;font:inherit;font-size:1.05rem;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:180px;resize:vertical}
+small{display:block;text-align:right}
+button,a.dl{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:40px;background:var(--accent);color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none}
+button:disabled{opacity:.6}
+audio{width:100%;margin-top:18px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>🎙️ Sachin Voice Studio</h1>
-  <p>अपना टेक्स्ट AI आवाज़ में बदलें</p>
-
-  <textarea rows="6" placeholder="यहाँ अपना टेक्स्ट लिखें..."></textarea>
-
-  <select>
-    <option>Hindi - Male Voice</option>
-    <option>Hindi - Female Voice</option>
-    <option>English - Male Voice</option>
-    <option>English - Female Voice</option>
-  </select>
-
-  <button onclick="alert('AI Voice API अभी कनेक्ट नहीं हुई है।')">
-    Generate AI Voice
-  </button>
-
-  <p class="note">Free AI Voice Studio | Sachin</p>
-</div>
+<main>
+<h1>Sachin Voice Studio</h1>
+<p>हिंदी लिखिए और AI आवाज़ में सुनिए।</p>
+<label for="text">आपका टेक्स्ट</label>
+<textarea id="text" maxlength="500" placeholder="यहाँ हिंदी में लिखें…"></textarea>
+<small id="count">0 / 500</small>
+<label for="voice">आवाज़ चुनें</label>
+<select id="voice">
+<option value="aparna_hi_customer">अपर्णा (महिला)</option>
+<option value="shubh_hi_customer">शुभ (पुरुष)</option>
+<option value="anand_hi_news">आनंद (समाचार)</option>
+<option value="anand_hi_documentary">आनंद (डॉक्यूमेंट्री)</option>
+<option value="roopa_hi_narration">रूपा (कहानी)</option>
+<option value="mani_hi_devotional">मणि (भक्ति)</option>
+</select>
+<button id="go">आवाज़ बनाएँ</button>
+<p id="msg" role="status"></p>
+<audio id="player" controls hidden></audio>
+<a id="dl" class="dl" download="sachin-voice.mp3" hidden>MP3 डाउनलोड करें</a>
+</main>
+<script>
+const API="https://sachin-voice-api-9bed.sy6899980.workers.dev";
+const $=id=>document.getElementById(id);
+$("text").oninput=()=>$("count").textContent=$("text").value.length+" / 500";
+let url;
+$("go").onclick=async()=>{
+  const text=$("text").value.trim();
+  if(!text){$("msg").textContent="पहले कुछ टेक्स्ट लिखें।";return}
+  $("go").disabled=true;$("msg").textContent="आवाज़ बन रही है…";
+  $("player").hidden=$("dl").hidden=true;
+  try{
+    const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,voice:$("voice").value})});
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error);
+    const bytes=Uint8Array.from(atob(data.audio),c=>c.charCodeAt(0));
+    if(url)URL.revokeObjectURL(url);
+    url=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+    $("player").src=$("dl").href=url;
+    $("player").hidden=$("dl").hidden=false;
+    $("msg").textContent="आवाज़ तैयार है।";
+  }catch(e){
+    $("msg").textContent=e.message==="Failed to fetch"?"सर्वर से जुड़ नहीं पाए। इंटरनेट जाँचें।":e.message;
+  }
+  $("go").disabled=false;
+};
+</script>
 </body>
 </html>
