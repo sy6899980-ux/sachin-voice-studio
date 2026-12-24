@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sachin Voice Studio</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+.container {
+  max-width: 650px;
+  margin: 40px auto;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 18px;
+}
+h1 {
+  text-align: center;
+  color: #60a5fa;
+}
+p {
+  text-align: center;
+  color: #cbd5e1;
+}
+textarea, select {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+.note {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎙️ Sachin Voice Studio</h1>
+  <p>अपना टेक्स्ट AI आवाज़ में बदलें</p>
+
+  <textarea rows="6" placeholder="यहाँ अपना टेक्स्ट लिखें..."></textarea>
+
+  <select>
+    <option>Hindi - Male Voice</option>
+    <option>Hindi - Female Voice</option>
+    <option>English - Male Voice</option>
+    <option>English - Female Voice</option>
+  </select>
+
+  <button onclick="alert('AI Voice API अभी कनेक्ट नहीं हुई है।')">
+    Generate AI Voice
+  </button>
+
+  <p class="note">Free AI Voice Studio | Sachin</p>
+</div>
+</body>
+</html>
